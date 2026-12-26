@@ -7,7 +7,6 @@ type Props = {
 };
 
 export default function DiplomaCard({card}:Props) {
-console.log(card);
 
     
   return (

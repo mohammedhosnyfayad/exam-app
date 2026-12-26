@@ -15,13 +15,10 @@ export  async function Upload(file :File){
         Authorization : `Bearer ${tokenFunc}`,
         }
     })
-    console.log(`${process.env.API}/api/upload`);
     const payload = await ResponseUpload.json()
     //         if (!ResponseUpload.ok || payload.success === false) {
     //   throw new Error(payload.message);
     // }
 
-    console.log(payload);
-    console.log("ResponseUchanResponseUploadgeEmail →", ResponseUpload.status, payload);
     return payload
 }

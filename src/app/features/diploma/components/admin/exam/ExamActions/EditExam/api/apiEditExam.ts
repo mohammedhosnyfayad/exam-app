@@ -30,9 +30,6 @@ export async function ExamActionsApiEdit({
   );
 
 const payload = await response.json();
-console.log("edit →", response.url, response.status);
-console.log("sent →", alldata);
-console.log("got →", payload);
   if (!response.ok || payload.success === false) {
     throw new Error(payload.message || "Failed to update exam");
   }

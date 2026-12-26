@@ -34,10 +34,8 @@ export default function Page() {
       const {mutate} = useMutation({
       mutationFn:passwordchangefucn,
       onSuccess:((suc)=>{
-        console.log(suc);
       }),
       onError:((er)=>{
-        console.log(er);
         
       })
     })

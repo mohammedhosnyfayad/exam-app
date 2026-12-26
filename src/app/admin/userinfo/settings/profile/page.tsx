@@ -58,7 +58,6 @@ const [email , setemail] = useState("")
         return await response.json()
     })
     })
-    console.log("data Profile" , data?.payload.user.lastName);
     
 
   const {register ,handleSubmit} = useForm({
@@ -76,10 +75,8 @@ function handelupdate(data:ProfileFormData){
 const {mutate} =  useMutation({
     mutationFn: UpdateProfile,
     onSuccess:((suc)=>{
-      console.log("suc" , suc);
     }),
     onError:((er)=>{
-      console.log("er" , er);
       
     })
       

@@ -30,12 +30,10 @@ export default function ExamEdit({id}:Prop) {
  const [Perv , serprev] = useState<string>("")
   const {data:getdata , isLoading} = useExam({id})
   const da = useDiplomas(1, 30)
-  console.log("useDiplomas" , da);
   const {mutateAsync , isPending} = useUploadImage()
   const {mutateAsync:dataAsync , isPending:Pending} = ExamActionsHooks()
   const {mutateAsync:useCreateExam} = useExamActionsHooksCreate()
   const {data:datauseExamDetails,isLoading:Loading} = useExamDetails({id})
-  console.log("datauseExamDetails" , datauseExamDetails);
   const Router = useRouter()
   const exam = datauseExamDetails?.payload?.exam
 
@@ -53,12 +51,10 @@ export default function ExamEdit({id}:Prop) {
 })
 
  async function handedata(dataSub:DataExamEditType){
-    console.log(dataSub);
     const datamutateAsyncResp = await dataAsync({
   id: id,
   alldata: dataSub,
 });
-console.log("datamutateAsyncResp" , datamutateAsyncResp);
 
     
   }
@@ -178,7 +174,6 @@ console.log("datamutateAsyncResp" , datamutateAsyncResp);
     serprev(URL.createObjectURL(file));
 
     const res = await mutateAsync(file); // ده لازم يكون بتاع useUploadImage
-    console.log("upload →", res);
 
     if (res?.payload?.url) {
       setValue("image", res.payload.url, { shouldDirty: true });

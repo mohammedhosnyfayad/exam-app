@@ -60,7 +60,6 @@ const {
       password: data.password,
       confirmPassword: data.confirmPassword,
     };
-    console.log("STEP4 payload → email:", payload.email, "| username:", payload.username);
     mutate(payload)
 
 
@@ -73,11 +72,9 @@ const {
   const { mutate } = useMutation({
     mutationFn: RegsData,
     onSuccess: ((scu) => {
-      console.log(scu);
       router.push('/login')
     }),
     onError: ((Er) => {
-      console.log(Er.message);
       setBackMessage(Er.message)
       gonext(0)
 

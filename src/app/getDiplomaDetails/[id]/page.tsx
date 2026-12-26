@@ -8,7 +8,6 @@ type Props = {
 export default async function page({ params }: Props) {
 
     const {id} = await params
-    console.log(id);
     
   return (
     <DiplomaDetailsView id={id}/>

@@ -42,7 +42,6 @@ export default function VerifyOtpModal({ email, setStep }: Props)  {
     index: number
   ) {
     const datapaste = event.clipboardData.getData("text")
-    console.log(datapaste);
 
   }
   return (

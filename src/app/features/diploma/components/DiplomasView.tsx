@@ -10,7 +10,6 @@ export default function DiplomasView() {
       const {data:info , isLoading} = useDiplomas(page,6);
       const totalPage : number | undefined | null = info?.payload?.metadata?.totalPages ?? 3
     // console.log("datapage" , data.data.payload.metadata.totalPages);
-    console.log(totalPage);
     
     
   return (

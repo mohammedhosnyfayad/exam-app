@@ -7,7 +7,6 @@ type Prop = {
 };
 export default async function page({params}:Prop) {
   const {id} = await params
-  console.log("idparmas" , id);
   
   return (
     <ExamActions mode="edit" id={id}/>

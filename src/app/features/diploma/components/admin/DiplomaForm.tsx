@@ -30,7 +30,6 @@ type Props = {
   
 export const instant = false;
 export default function AddDiplomaPage({mode , id}:Props) {
-   console.log(id);
         const [PendingChange , setPendingChange] = useState(false)
 
     const {register , handleSubmit , setValue  , formState: { isValid }  ,reset} = useForm<DiplomaFormData>({
@@ -48,7 +47,6 @@ export default function AddDiplomaPage({mode , id}:Props) {
      enabled: mode === "edit",
   })
 
-  console.log(DiplomaDetails);
   useEffect(() => {
   if (mode === "edit" && DiplomaDetails) {
     reset({
@@ -60,10 +58,8 @@ export default function AddDiplomaPage({mode , id}:Props) {
 }, [DiplomaDetails, reset]);
 
 async function handeldata(DataCreateDiplomaPage: DiplomaFormData) {
-      console.log(DataCreateDiplomaPage);
     if (mode === "edit") {
   const datamutateAsync = await mutateAsync({ id, alldata: DataCreateDiplomaPage });
-      console.log("datamutateAsync" ,datamutateAsync);
       
   
 } else {

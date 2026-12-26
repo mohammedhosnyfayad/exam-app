@@ -24,7 +24,6 @@ const [preview, setPreview] = useState<string | null>(null);
 
 
     const result = await mutateAsync(file);
-    console.log("result" , result.payload.url);
         handleImageChange(result.payload.url) 
   }
 
@@ -88,7 +87,6 @@ const [preview, setPreview] = useState<string | null>(null);
         if (file) {
           const imagePreview = URL.createObjectURL(file);
           setPreview(imagePreview);
-          console.log("imagePreview" , imagePreview);
           
 
           await handleUpload(file);

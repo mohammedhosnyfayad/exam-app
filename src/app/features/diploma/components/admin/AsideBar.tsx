@@ -37,7 +37,6 @@ function AsideBarView({ pathname }: { pathname: string }) {
           return await response.json()
       })
       })
-      console.log(data);
       
     return (
     <>

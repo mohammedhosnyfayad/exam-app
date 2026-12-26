@@ -9,7 +9,6 @@ import { useState } from "react";
 export default function GetAdminDiplomas() {
     const [page, setPage] = useState(1);
     const useDiplomasHook = useDiplomas(page, 6)
-    console.log("useDiplomasHook" ,useDiplomasHook.data?.payload.metadata.totalPages);
     const totalPages : number  = useDiplomasHook.data?.payload.metadata.totalPages ?? 1
     
 

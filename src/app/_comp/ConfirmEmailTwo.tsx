@@ -54,7 +54,6 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
     }
 
     setValue("code", values.current.join(""));
-    console.log(values);
     // console.log(values.current.join(""));
   }
 
@@ -79,12 +78,10 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
 
     onSuccess: ((data) => {
       gonext(2);
-      console.log("STEP2 verified OK:", data);
     }),
 
     onError: ((ErrorMsg) => {
       setShowErrorMsg(ErrorMsg.message);
-      console.log(ErrorMsg.message);
     })
   });
   type ConfirmEmailData = {
@@ -123,7 +120,6 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
       const sendCodeAgin = await EmailVerApi(email);
 
     } catch (error) {
-      console.log(error);
     }
   }
 

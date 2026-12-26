@@ -37,11 +37,9 @@ const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   id,
   enabled: mode === "edit",
 });
-console.log("getdata" , getdata);
 
 const { mutateAsync: deleteQuestion } = useQuestionsHooksDelete();    
   const DatauseDiplomas = useDiplomas(1, 30)
-  console.log(DatauseDiplomas);
   
   const {mutateAsync , isPending} = useUploadImage()
   const {mutateAsync:createExam } = useExamActionsHooksCreate()
@@ -52,7 +50,6 @@ const { mutateAsync: deleteQuestion } = useQuestionsHooksDelete();
     enabled: mode === "edit",
   });
   
-  console.log("datauseExamDetails" , datauseExamDetails);
   const Router = useRouter()
   const exam = datauseExamDetails?.payload?.exam
 
@@ -77,7 +74,6 @@ const { mutateAsync: deleteQuestion } = useQuestionsHooksDelete();
 });
 
 async function handedata(dataSub: DataExamEditType) {
-  console.log(dataSub);
 
   if (mode === "edit") {
     const datamutateAsyncResp = await dataAsync({
@@ -85,11 +81,9 @@ async function handedata(dataSub: DataExamEditType) {
       alldata: dataSub,
     });
 
-    console.log("datamutateAsyncResp", datamutateAsyncResp);
   } else {
     const DatauseCreateExam = await createExam(dataSub);
 
-    console.log("DatauseCreateExam", DatauseCreateExam);
 
     reset();
     setprev("");
@@ -213,7 +207,6 @@ async function handedata(dataSub: DataExamEditType) {
     setprev(URL.createObjectURL(file));
 
     const res = await mutateAsync(file); // ده لازم يكون بتاع useUploadImage
-    console.log("upload →", res);
 
     if (res?.payload?.url) {
       setValue("image", res.payload.url, { shouldDirty: true });

@@ -20,7 +20,6 @@ export async function ExamActionsApiCreate(alldata: DataExamEditType) {
 
 const payload = await response.json();
   if (!response.ok || payload.success === false) {
-      console.log("CREATE EXAM ERROR:", JSON.stringify(payload, null, 2));
 
     throw new Error(payload.message || "Failed to update exam");
   }

@@ -44,14 +44,12 @@ export default function Page() {
 
     // Success: go to the "link sent" page with the email
     onSuccess: (usc, variables) => {
-      console.log(usc);
 
       router.push(`/ResetLinkSent?email=${encodeURIComponent(variables.email)}`);
     },
 
     // Error: just log it
     onError: ((er) => {
-      console.log(er);
     })
   })
 

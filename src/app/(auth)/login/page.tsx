@@ -38,7 +38,6 @@ type LoginData = z.infer<typeof LoginSchema>;
   const [msgError , setmsgError] = useState("")
 async  function HandleLogin(data: LoginData) {
   const   islogin = await   signIn(`credentials` , {...data,redirect:false})
-  console.log(islogin);
   
   if(islogin?.ok){
       go.push('/diplomas')

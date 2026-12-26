@@ -14,7 +14,6 @@ import useAllExams from "../Hooks/useExams";
 export default function GetAdminExams() {
     const [page, setPage] = useState(1);
     const {data:useAllExamsResp , isLoading} = useAllExams(page, 10)
-    console.log(useAllExamsResp);
     const totalPages : number =useAllExamsResp?.payload.metadata.totalPages ||3
     
 

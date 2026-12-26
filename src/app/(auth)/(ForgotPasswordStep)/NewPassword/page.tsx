@@ -31,7 +31,6 @@ function ForgotPasswordForm() {
   // Get the reset token from the URL
   const dataparams = useSearchParams()
   const token = dataparams.get("token");
-  console.log(token);
 
   // Form setup with default values
   const { handleSubmit, register } = useForm<NewPasswordData>({
@@ -46,7 +45,6 @@ function ForgotPasswordForm() {
   // Send the new password, then go to login if it succeeds
   async function NewPassword(alldata: NewPasswordData) {
     const NewpasswordResp = await NewpasswordApi(alldata);
-    console.log(NewpasswordResp);
 
     if (NewpasswordResp.status === true) {
       router.push("/login");

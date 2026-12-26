@@ -13,7 +13,6 @@ enabled?: boolean;
 
 export default function ViewExam({id}:Props) {
   const datauseExamDetails = useExamDetails({id})
-  console.log("datauseExamDetails" , datauseExamDetails);
   const {mutateAsync:mutateAsyncdelete , isPending } = useDeleteExam()
   
   return (

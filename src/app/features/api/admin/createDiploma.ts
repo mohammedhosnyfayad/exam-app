@@ -22,7 +22,5 @@ export  async function CreateDiploma(alldata:DiplomaFormData):Promise<CreateDipl
       throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseCreateDiploma →", ResponseCreateDiploma.status, payload);
     return payload
 }

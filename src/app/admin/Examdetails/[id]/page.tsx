@@ -6,7 +6,6 @@ type Props = {
 
 export default async function page({params}:Props) {
   const {id} = await params
-  console.log("idparams", id);
   
   return (
     <ViewExam id={id}/>

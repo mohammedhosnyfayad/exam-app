@@ -44,7 +44,6 @@ export default function CreateAccount() {
     function handleEmail (value : string): void{
       setemail(value)
     }
-    console.log("parentemail" , email);
     const [crrunt , setcrunt] = useState(0)
 
 function gonext(value?: number) {
@@ -56,13 +55,11 @@ function gonext(value?: number) {
 }    
 function timeplus() {
   setInterval(function () {
-    console.log("test");
   }, 5000);
 }
 
 
                     const [state , dispatch] = useReducer(reducer, initialState)
-console.log("PARENT → step:", crrunt, "| email:", email, "| state:", state);
   return (
     <>
     {crrunt ===0  && <EmailVer backMessage={backMessage} SendEmail={handleEmail} gonext={gonext} />}

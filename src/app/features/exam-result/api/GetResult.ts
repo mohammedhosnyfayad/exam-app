@@ -19,7 +19,5 @@ export  async function APIGetResult( alldata: SubmitExamBody): Promise<ExamResul
       throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseUchangeEmail →", ResponseAPIGetResult.status, payload);
     return payload
 }

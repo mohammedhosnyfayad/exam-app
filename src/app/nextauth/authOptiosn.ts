@@ -23,8 +23,6 @@ export const AuthOption :NextAuthOptions = {
         }
     })
     const payload = await ResponseEmail.json()
-    console.log(ResponseEmail.status, payload);
-console.log(payload.payload.message);
             if (!ResponseEmail.ok || payload.success === false) {
                 
       throw new Error(payload.message);
@@ -32,7 +30,6 @@ console.log(payload.payload.message);
 
     
     const IDdata :{userId : string} = jwtDecode(payload.payload.token)
-    console.log("IDdata" , IDdata.userId);
     
 
                 return {
@@ -60,7 +57,6 @@ console.log(payload.payload.message);
             session.id = token.id
             session.username=token.username
             session.role=token.role
-            console.log("sedata" , token);
             
             }
             // session.username = token.id

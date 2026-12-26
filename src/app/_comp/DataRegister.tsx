@@ -16,7 +16,6 @@ export type RegisterData = {
   phone: string;
 };
 export default function DataRegister({ dispatch, gonext }: DataRegisterProps) {
-  console.log(dispatch);
 
 
   const registerSchema = z.object({
@@ -44,9 +43,7 @@ export default function DataRegister({ dispatch, gonext }: DataRegisterProps) {
       type: "UPDATE_USER_DATA",
       data: data,
     });
-    console.log(data);
     gonext()
-    console.log("STEP3 details:", data);
   }
 
 

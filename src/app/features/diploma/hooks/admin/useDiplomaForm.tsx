@@ -7,7 +7,6 @@ export function useDiplomaForm(){
 
       function onPendingChange(value : boolean){
 setPendingChange(value)
-console.log(value);
 
   }
 

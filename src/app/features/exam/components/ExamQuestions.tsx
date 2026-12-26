@@ -51,7 +51,6 @@ const [time, setTime] = useState(300);
     const body = { examId: id, answers, startedAt };
 
     const api = await APIGetResult(body);
-    console.log("result", api);
     setResult(api);
   }
 

@@ -45,12 +45,10 @@ export default function ChangeEmailModal({setStep , email}:Props) {
         // Success: move to the OTP step
         onSuccess:((suc)=>{
             setStep("otp")
-            console.log(suc);
         }),
 
         // Error: log the message
         onError:((error)=>{
-            console.log(error.message);
         })
     })
 

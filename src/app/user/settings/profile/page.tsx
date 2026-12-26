@@ -68,7 +68,6 @@ const router = useRouter();
         return await response.json()
     })
     })
-    console.log("data Profile" , data?.payload.user.firstName);
     
 
 const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof ProfileSchema>>({

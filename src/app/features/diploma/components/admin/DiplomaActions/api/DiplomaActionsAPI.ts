@@ -27,8 +27,6 @@ export async function DiplomaActionsApiEdit({
       throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseUchangeEmail →", ResponseUchangeEmail.status, payload);
     return payload
 }
 

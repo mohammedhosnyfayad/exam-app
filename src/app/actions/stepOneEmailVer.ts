@@ -22,8 +22,6 @@ export default async function EmailVerApi(email: string) {
     })
 
     const payload = await ResponseEmail.json()
-    console.log(ResponseEmail.status, payload);
-    console.log(payload);
 
     if (!ResponseEmail.ok || payload.success === false) {
         throw new Error(payload.message);
@@ -48,7 +46,6 @@ export async function ConfirmEmail(alldata: { email: string, code: string }) {
         })
 
         const payload = await ResponseEmail.json()
-        console.log(payload);
 
         if (!ResponseEmail.ok || payload.success === false) {
             throw new Error(payload.message);
@@ -78,8 +75,6 @@ export async function RegsData(alldata: RegisterData) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("REGISTER →", ResponseEmail.status, payload);
     return payload.message
 }
 
@@ -102,8 +97,6 @@ export async function PasswordResetApi(alldata: ResetPasswordData) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponsePassword →", ResponsePassword.status, payload);
     return payload
 }
 
@@ -124,8 +117,6 @@ export async function NewpasswordApi(alldata: NewPasswordData) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponsePassword →", ResponsePassword.status, payload);
     return payload
 }
 
@@ -135,7 +126,6 @@ export async function NewpasswordApi(alldata: NewPasswordData) {
 //UpdateProfile: update the user's info
 export async function UpdateProfile(alldata:UpdateProfileType) {
     const tokenFunc = await GetTokenFunc()
-    console.log("tokenFunc", tokenFunc);
 
     const ResponseUpdateProfile = await fetch(`${process.env.API}/api/users/profile`, {
         method: "PATCH",
@@ -152,8 +142,6 @@ export async function UpdateProfile(alldata:UpdateProfileType) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseUpdateProfile →", ResponseUpdateProfile.status, payload);
     return payload
 }
 
@@ -177,8 +165,6 @@ export async function passwordchangefucn(alldata: ChangePasswordType) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseUchangepassword →", ResponseUchangepassword.status, payload);
     return payload
 }
 
@@ -202,8 +188,6 @@ export async function Emailchangefucn(alldata: EmailchangeType) {
         throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseUchangeEmail →", ResponseUchangeEmail.status, payload);
     return payload
 }
 

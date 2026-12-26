@@ -18,7 +18,6 @@ interface ExamTableProps {
 export default function ExamTable({useAllExamsResp , isLoading}:ExamTableProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   // const {mutateAsync , isPending , variables } = useDiplomaActionsDelete()
-    console.log("data2" , useAllExamsResp);
     const { mutateAsync: deleteExam, isPending } = useDeleteExam();
 
   return (
@@ -88,7 +87,6 @@ export default function ExamTable({useAllExamsResp , isLoading}:ExamTableProps) 
                 onClick={ async () => {
                   setOpenId(null)
              const dataExamActionsApiDelete = await  await deleteExam(exam.id);
-             console.log(dataExamActionsApiDelete);
              
                 }}
                 className="flex w-full items-center gap-2.5 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"

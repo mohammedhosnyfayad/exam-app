@@ -28,7 +28,6 @@ export default function EmailVer({ SendEmail, gonext, backMessage }: EmailVerPro
     },
   });
 
-  console.log("backMessage", backMessage);
 
 
   function sendCode(data: { email: string }) {
@@ -41,11 +40,9 @@ export default function EmailVer({ SendEmail, gonext, backMessage }: EmailVerPro
   const { mutate } = useMutation({
     mutationFn: EmailVerApi,
     onSuccess: (suc => {
-      console.log(suc, "suc");
       gonext()
     }),
     onError: (er => {
-      console.log(er);
       setShowErrorMsg(er.message)
 
     })

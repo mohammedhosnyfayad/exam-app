@@ -15,14 +15,10 @@ export async function DiplomaActionsApiDelete(id:string) {
         }
     })
     const payload = await ResponseDiplomaActionsApiDelete.json()
-    console.log("Status:", ResponseDiplomaActionsApiDelete.status);
-console.log("Payload:", payload);
             if (!ResponseDiplomaActionsApiDelete.ok || payload.success === false) {
       throw new Error(payload.message);
     }
 
-    console.log(payload);
-    console.log("ResponseDiplomaActionsApiDelete →", ResponseDiplomaActionsApiDelete.status, payload);
     return payload
 }
 

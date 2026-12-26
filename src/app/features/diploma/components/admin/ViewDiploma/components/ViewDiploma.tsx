@@ -12,7 +12,6 @@ type Props = {
 export default function ViewDiploma({id}:Props) {
 const router = useRouter();
     const data = useDiplomaDetails({id})
-    console.log("data" ,data.data?.payload.diploma.immutable);
           const {mutateAsync , isPending , variables } = useDiplomaActionsDelete()
 
   return (

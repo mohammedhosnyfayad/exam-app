@@ -10,7 +10,6 @@ type Props = {
 export default function ExamQuestionsTable({id}:Props) {
     const {isLoading ,data:datauseExam} = useExam({id})
     const [openId, setOpenId] = useState<string | null>(null);
-  console.log("datauseExam", datauseExam);
   // const questions = datauseExam.data?.payload.questions
   
 

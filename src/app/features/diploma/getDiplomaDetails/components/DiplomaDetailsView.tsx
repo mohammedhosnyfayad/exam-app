@@ -8,7 +8,6 @@ import Link from "next/link";
 export default function DiplomaDetailsView({id}:{id:string}) {
 
     const { data, isLoading } = useDiplomaDetails({id})
-    console.log(data);
 
   return (
     <div className="flex min-h-screen">

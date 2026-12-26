@@ -26,7 +26,6 @@ export default function DiplomasTable({useDiplomasHook}:DiplomasTableProps) {
 
   // Delete mutation
   const {mutateAsync , isPending , variables } = useDiplomaActionsDelete()
-  console.log(variables);
 
 
   return (
