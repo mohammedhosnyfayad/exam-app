@@ -3,8 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import React from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from "zod";
-import { RegsData } from '../actions/stepOneEmailVer';
-import LeftContent from './leftContent';
+import { RegsData } from '@/app/actions/stepOneEmailVer';
+import LeftContent from '@/app/(auth)/_components/LeftContent';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 type State = {
@@ -65,7 +65,6 @@ const {
 
 
   }
-
 
 
 

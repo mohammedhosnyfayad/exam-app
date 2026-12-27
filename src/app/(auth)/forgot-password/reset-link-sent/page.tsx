@@ -1,7 +1,7 @@
 "use client"
 
 // Components & React
-import LeftContent from '@/app/_comp/leftContent'
+import LeftContent from '@/app/(auth)/_components/LeftContent'
 import React, { useEffect } from 'react'
 
 // Next.js
@@ -26,7 +26,7 @@ function ResetLinkSentContent() {
     if (email) {
       return
     } else {
-      router.replace('PasswordReset')
+      router.replace('/forgot-password')
     }
   }, [])
 
@@ -76,7 +76,7 @@ function ResetLinkSentContent() {
           {/* Sign up link */}
           <p className="text-[10px] text-slate-500">
             Don&apos;t have an account?{" "}
-            <Link href="/regstir" className="text-blue-600">
+            <Link href="/register" className="text-blue-600">
               Create yours
             </Link>
           </p>

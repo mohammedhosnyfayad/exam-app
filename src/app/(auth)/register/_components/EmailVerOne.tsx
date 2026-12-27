@@ -9,8 +9,8 @@ import {
   FieldError,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import EmailVerApi from "../actions/stepOneEmailVer";
-import LeftContent from "./leftContent";
+import EmailVerApi from "@/app/actions/stepOneEmailVer";
+import LeftContent from '@/app/(auth)/_components/LeftContent';
 import { useMutation } from '@tanstack/react-query';
 import Link from "next/link";
 

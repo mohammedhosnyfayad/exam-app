@@ -1,11 +1,11 @@
 "use server"
 
 // Libraries
-import { GetTokenFunc } from "./getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 // Types
-import { NewPasswordData } from "../(auth)/(ForgotPasswordStep)/NewPassword/page";
-import { ResetPasswordData } from "../(auth)/(ForgotPasswordStep)/PasswordReset/page";
-import { RegisterData } from "../_comp/DataRegister";
+import { NewPasswordData } from "@/app/(auth)/forgot-password/new-password/page";
+import { ResetPasswordData } from "@/app/(auth)/forgot-password/page";
+import { RegisterData } from "@/app/(auth)/register/_components/DataRegister";
 import { ChangePasswordType, EmailchangeType, UpdateProfileType } from "./typs";
 
 
@@ -191,6 +191,29 @@ export async function Emailchangefucn(alldata: EmailchangeType) {
     return payload
 }
 
+
+
+
+export async function ConfirmEmailChange(alldata: { code: string }) {
+    const tokenFunc = await GetTokenFunc()
+
+    const response = await fetch(`${process.env.API}/api/users/email/confirm`, {
+        method: "POST",
+        body: JSON.stringify(alldata),
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${tokenFunc}`,
+        }
+    })
+
+    const payload = await response.json()
+
+    if (!response.ok || payload.success === false) {
+        throw new Error(payload.message);
+    }
+
+    return payload
+}
 
 // ================== Helpers ==================
 

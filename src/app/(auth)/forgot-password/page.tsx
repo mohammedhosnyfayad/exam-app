@@ -1,7 +1,7 @@
 "use client"
 
 // Components & React
-import LeftContent from '@/app/_comp/leftContent'
+import LeftContent from '@/app/(auth)/_components/LeftContent'
 import React from 'react'
 
 // Next.js, form & data fetching
@@ -25,7 +25,7 @@ export default function Page() {
   const { handleSubmit, register } = useForm<ResetPasswordData>({
     defaultValues: {
       email: "",
-      redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/NewPassword`
+      redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/forgot-password/new-password`
     }
   })
 
@@ -45,7 +45,7 @@ export default function Page() {
     // Success: go to the "link sent" page with the email
     onSuccess: (usc, variables) => {
 
-      router.push(`/ResetLinkSent?email=${encodeURIComponent(variables.email)}`);
+      router.push(`/forgot-password/reset-link-sent?email=${encodeURIComponent(variables.email)}`);
     },
 
     // Error: just log it
@@ -115,7 +115,7 @@ export default function Page() {
           {/* Sign up link */}
           <p className="mt-8 text-center font-mono text-sm text-slate-500">
             Dont have an account?{" "}
-            <Link href="/regstir" className="text-[#1a5fff]">
+            <Link href="/register" className="text-[#1a5fff]">
               Create yours
             </Link>
           </p>

@@ -1,6 +1,6 @@
 "use server"
 
-import { GetTokenFunc } from "@/app/actions/getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 import { DiplomaDetailsResponse, DiplomaFormData } from "@/app/features/diploma/types/diploma";
 
 export async function DiplomaActionsApiEdit({

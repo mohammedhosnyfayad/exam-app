@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
 // صفحات تتفتح من غير لوجين
-const publicPages = ["/login", "/regstir", "/PasswordReset" , "/NewPassword" , "/ResetLinkSent"];
+const publicPages = ["/login", "/register", "/forgot-password" , "/forgot-password/new-password" , "/forgot-password/reset-link-sent"];
 
 export async function proxy(request: NextRequest) {
   const token = await getToken({

@@ -1,7 +1,7 @@
 
 "use client";
 
-import LeftContent from '@/app/_comp/leftContent';
+import LeftContent from '@/app/(auth)/_components/LeftContent';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -108,7 +108,7 @@ async  function HandleLogin(data: LoginData) {
     {errors.password.message}
   </p>
 )}
- <Link className='text-right text-blue-600 text-[14px]  block ' href="/PasswordReset">Forgot your password?</Link>
+ <Link className='text-right text-blue-600 text-[14px]  block ' href="/forgot-password">Forgot your password?</Link>
           </div>
    {msgError && (
   <p className="mt-2 text-center text-xs font-medium text-red-500">

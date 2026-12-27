@@ -1,7 +1,7 @@
 "use client"
 
 // Components & React
-import LeftContent from '@/app/_comp/leftContent'
+import LeftContent from '@/app/(auth)/_components/LeftContent'
 import React from 'react'
 
 // Next.js & form
@@ -144,6 +144,7 @@ function ForgotPasswordForm() {
             </div>
 
           </div>
+
 
 
           {/* Submit button */}

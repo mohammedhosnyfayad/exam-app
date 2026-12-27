@@ -1,4 +1,4 @@
-import { GetTokenFunc } from "@/app/actions/getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 
 export async function questionsActionsApiDelete(id: string) {
   const tokenFunc = await GetTokenFunc();

@@ -1,8 +1,8 @@
 "use client"
-import ConfirmEmailTwo from "@/app/_comp/ConfirmEmailTwo";
-import DataRegister from "@/app/_comp/DataRegister";
-import EmailVer from "@/app/_comp/EmailVerOne";
-import StepPassword from "@/app/_comp/StepPassword";
+import ConfirmEmailTwo from "@/app/(auth)/register/_components/ConfirmEmailTwo";
+import DataRegister from "@/app/(auth)/register/_components/DataRegister";
+import EmailVer from "@/app/(auth)/register/_components/EmailVerOne";
+import StepPassword from "@/app/(auth)/register/_components/StepPassword";
 import React, { useReducer, useState } from "react";
 type State = {
   username: string;
@@ -59,6 +59,7 @@ function timeplus() {
 }
 
 
+
                     const [state , dispatch] = useReducer(reducer, initialState)
   return (
     <>
@@ -69,7 +70,7 @@ function timeplus() {
         
     {/* <ConfirmEmailTwo time={timeplus} gonext={gonext} email={email}/> */}
    
-
     </>
+
   );
 }

@@ -1,4 +1,4 @@
-import { GetTokenFunc } from "@/app/actions/getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 import { ExamResultResponse, SubmitExamBody } from "../typs/typsResulte";
 
 export  async function APIGetResult( alldata: SubmitExamBody): Promise<ExamResultResponse>{

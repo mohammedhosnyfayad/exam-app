@@ -3,12 +3,11 @@ import React, { useReducer } from 'react'
 import { useForm } from 'react-hook-form';
 
 import { z } from "zod";
-import LeftContent from './leftContent';
+import LeftContent from '@/app/(auth)/_components/LeftContent';
 type DataRegisterProps = {
   dispatch: React.Dispatch<any>;
   gonext: () => void;
 };
-
 export type RegisterData = {
   firstName: string;
   lastName: string;

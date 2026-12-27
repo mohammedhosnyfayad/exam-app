@@ -1,6 +1,6 @@
 "use server"
 
-import { GetTokenFunc } from "@/app/actions/getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 
 export async function ExamActionsApiEdit({
   id,

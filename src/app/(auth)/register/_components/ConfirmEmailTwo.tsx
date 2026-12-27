@@ -13,8 +13,8 @@ import {
 
 import { Input } from "@/components/ui/input";
 
-import EmailVerApi, { ConfirmEmail } from "../actions/stepOneEmailVer";
-import LeftContent from "./leftContent";
+import EmailVerApi, { ConfirmEmail } from "@/app/actions/stepOneEmailVer";
+import LeftContent from '@/app/(auth)/_components/LeftContent';
 
 // Props
 type StepTwoProps = {

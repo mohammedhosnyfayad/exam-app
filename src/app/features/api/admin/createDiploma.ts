@@ -1,6 +1,6 @@
 "use server";
 
-import { GetTokenFunc } from "@/app/actions/getTokenFunc/getTokenFunc";
+import { GetTokenFunc } from "@/lib/getTokenFunc";
 import { CreateDiplomaResponse, DiplomaFormData  } from "../../diploma/types/diploma";
 
 export  async function CreateDiploma(alldata:DiplomaFormData):Promise<CreateDiplomaResponse>{

@@ -33,6 +33,7 @@ export default function ChangeEmailModal({setStep , email}:Props) {
 
     // On submit: send the code and pass the new email to the parent
     function handelsendcode(Data:FormValues){
+      console.log(Data);
         mutate(Data)
         email(Data.newEmail);
     }
@@ -45,6 +46,8 @@ export default function ChangeEmailModal({setStep , email}:Props) {
         // Success: move to the OTP step
         onSuccess:((suc)=>{
             setStep("otp")
+            console.log(suc);
+            
         }),
 
         // Error: log the message
