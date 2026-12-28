@@ -3,9 +3,9 @@
 // Libraries
 import { GetTokenFunc } from "@/lib/getTokenFunc";
 // Types
-import { NewPasswordData } from "@/app/(auth)/forgot-password/new-password/page";
-import { ResetPasswordData } from "@/app/(auth)/forgot-password/page";
-import { RegisterData } from "@/app/(auth)/register/_components/DataRegister";
+import type { NewPasswordData } from "@/app/(auth)/forgot-password/new-password/types";
+import type { ResetPasswordData } from "@/app/(auth)/forgot-password/types";
+import type { RegisterData } from "@/app/(auth)/register/types";
 import { ChangePasswordType, EmailchangeType, UpdateProfileType } from "./typs";
 
 

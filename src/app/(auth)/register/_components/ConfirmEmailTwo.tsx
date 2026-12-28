@@ -3,7 +3,6 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { useMutation } from "@tanstack/react-query";
 import {
   Field,
   FieldLabel,
@@ -13,8 +12,8 @@ import {
 
 import { Input } from "@/components/ui/input";
 
-import EmailVerApi, { ConfirmEmail } from "@/app/actions/stepOneEmailVer";
 import LeftContent from '@/app/(auth)/_components/LeftContent';
+import { useRegisterConfirm } from "../_hooks/useRegisterConfirm";
 
 // Props
 type StepTwoProps = {
@@ -36,7 +35,6 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
 
   // States
   const [timeSt, settime] = useState(60);
-  const [ShowErrorMsg, setShowErrorMsg] = useState("");
   const [count, setcount] = useState(5);
 
   // Handle code input
@@ -73,24 +71,11 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
   }
 
   // Confirm code request
-  const { mutate, error } = useMutation({
-    mutationFn: ConfirmEmail,
+  const { confirmCode, resendCode, error } = useRegisterConfirm(email, () => gonext(2));
 
-    onSuccess: ((data) => {
-      gonext(2);
-    }),
-
-    onError: ((ErrorMsg) => {
-      setShowErrorMsg(ErrorMsg.message);
-    })
-  });
-  type ConfirmEmailData = {
-    code: string;
-    email: string;
-  };
   // Submit code
   function EnterCode(alldata: { code: string }) {
-    mutate({
+    confirmCode({
       code: alldata.code,
       email: email,
     });
@@ -114,13 +99,9 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
   }, [count]);
 
   // Resend code
-  async function resndCode() {
-    try {
-      setcount(60);
-      const sendCodeAgin = await EmailVerApi(email);
-
-    } catch (error) {
-    }
+  function resndCode() {
+    setcount(60);
+    void resendCode();
   }
 
   // UI
@@ -199,11 +180,11 @@ export default function ConfirmEmailTwo({ email, gonext }: StepTwoProps) {
               </div>
 
               {/* Error message */}
-              {ShowErrorMsg && (
-                <p className="text-red-500 text-sm mt-2 text-center">
-                  {ShowErrorMsg}
-                </p>
-              )}
+{error && (
+            <p className="text-red-500 text-sm mt-2 text-center">
+              {error.message}
+            </p>
+          )}
 
             </Field>
 

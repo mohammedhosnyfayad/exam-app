@@ -4,15 +4,10 @@ import { useForm } from 'react-hook-form';
 
 import { z } from "zod";
 import LeftContent from '@/app/(auth)/_components/LeftContent';
+import type { RegisterData } from "../types";
 type DataRegisterProps = {
   dispatch: React.Dispatch<any>;
   gonext: () => void;
-};
-export type RegisterData = {
-  firstName: string;
-  lastName: string;
-  username: string;
-  phone: string;
 };
 export default function DataRegister({ dispatch, gonext }: DataRegisterProps) {
 

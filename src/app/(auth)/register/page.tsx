@@ -3,17 +3,8 @@ import ConfirmEmailTwo from "@/app/(auth)/register/_components/ConfirmEmailTwo";
 import DataRegister from "@/app/(auth)/register/_components/DataRegister";
 import EmailVer from "@/app/(auth)/register/_components/EmailVerOne";
 import StepPassword from "@/app/(auth)/register/_components/StepPassword";
-import React, { useReducer, useState } from "react";
-type State = {
-  username: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-};
-type Action = {
-  type: "UPDATE_USER_DATA";
-  data: Partial<State>;
-};
+import { useReducer, useState } from "react";
+import type { RegisterAction, RegisterState } from "./types";
 
                 const initialState = {
           username: "",
@@ -23,7 +14,7 @@ type Action = {
           phone: "",
     
                 }
-                function reducer(state: State, action: Action){
+                function reducer(state: RegisterState, action: RegisterAction){
                     switch(action.type){
                         case "UPDATE_USER_DATA" :
                         return{

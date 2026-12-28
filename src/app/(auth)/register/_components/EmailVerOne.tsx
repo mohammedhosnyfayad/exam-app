@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import {
   Field,
@@ -9,9 +9,8 @@ import {
   FieldError,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import EmailVerApi from "@/app/actions/stepOneEmailVer";
 import LeftContent from '@/app/(auth)/_components/LeftContent';
-import { useMutation } from '@tanstack/react-query';
+import { useRegisterEmail } from "../_hooks/useRegisterEmail";
 import Link from "next/link";
 
 type EmailVerProps = {
@@ -30,23 +29,12 @@ export default function EmailVer({ SendEmail, gonext, backMessage }: EmailVerPro
 
 
 
+  const { sendEmail, error } = useRegisterEmail(gonext);
+
   function sendCode(data: { email: string }) {
-    mutate(data.email);
+    sendEmail(data.email);
     SendEmail(data.email);
   }
-
-  const [ShowErrorMsg, setShowErrorMsg] = useState("");
-
-  const { mutate } = useMutation({
-    mutationFn: EmailVerApi,
-    onSuccess: (suc => {
-      gonext()
-    }),
-    onError: (er => {
-      setShowErrorMsg(er.message)
-
-    })
-  })
 
   return (
     <div className="flex min-h-screen w-full bg-white font-mono">
@@ -111,9 +99,9 @@ export default function EmailVer({ SendEmail, gonext, backMessage }: EmailVerPro
               )}
             />
 
-            {ShowErrorMsg && (
+            {error && (
               <p className=" rounded-lg   px-4 py-3 text-sm font-medium text-red-600">
-                {ShowErrorMsg}
+                {error.message}
               </p>
             )}
 
