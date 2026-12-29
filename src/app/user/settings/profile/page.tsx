@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { X } from "lucide-react";
 import {
   FolderCode,
   GraduationCap,
@@ -25,6 +25,7 @@ import { useState } from "react";
 import ChangeEmailModal from "@/app/ChangeEmailModal/ChangeEmailModalDes";
 import VerifyOtpModal from "@/app/VerifyOtpModal/VerifyOtpModal";
 import { ProfileFormData } from "../../typs";
+import { useDeleteAccount } from "../delete-account/useDeleteaccount";
 
 export type User = {
   id: string;
@@ -53,8 +54,9 @@ export type ProfileResponse = {
   };
 };
 export default function AccountSettingsPage() {
-
+const [open , setopen] = useState(false)
 const [ischgnae , setischange] = useState(false)
+const {mutateAsync} = useDeleteAccount()
 const [step, setStep] = useState<null | "email" | "otp">(null);
 const [email , setemail] = useState("")
 const router = useRouter();
@@ -69,6 +71,7 @@ const router = useRouter();
     })
     })
     
+
 
 const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof ProfileSchema>>({
   resolver: zodResolver(ProfileSchema),
@@ -204,14 +207,59 @@ const { mutate, error, isPending } = useMutation({
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5">
-                  <button type="button" className="bg-red-50 py-3 text-sm text-red-600">
-                    Delete My Account
-                  </button>
-                  <button type="submit" className="bg-blue-600 py-3 text-sm text-white disabled:opacity-60">
+
+<button
+  onClick={() => setopen(true)}
+  type="button"
+  className="flex items-center justify-center gap-2 bg-red-50 py-3 text-sm text-red-600"
+>
+  
+  Delete My Account
+</button>        
+
+
+
+
+
+          <button type="submit" className="bg-blue-600 py-3 text-sm text-white disabled:opacity-60">
                     Save Changes
                   </button>
                 </div>
-              </form>
+{open === true && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+
+      <button onClick={() => setopen(false)}
+        type="button"
+        className="absolute right-4 top-4 text-gray-400 hover:text-gray-700"
+      >
+        <X size={20} />
+      </button>
+
+      <h2 className="mb-6 text-center text-xl font-bold text-gray-800">
+        Choose an Option
+      </h2>
+
+      <div className="flex flex-col gap-3">
+  <button
+  onClick={async () => {
+    const result = await mutateAsync();
+    console.log(result);
+  }}
+  disabled={isPending}
+  className="w-full bg-red-500 py-3 font-semibold text-white hover:bg-red-400 disabled:opacity-50"
+>
+  {isPending ? "Deleting..." : "Delete Account"}
+</button>
+
+        <button onClick={() => setopen(false)} className="w-full rounded-xl border border-gray-300 py-3 font-semibold text-gray-700 hover:bg-gray-100">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+  </div>
+)}              </form>
             </div>
           </div>
         </div>
