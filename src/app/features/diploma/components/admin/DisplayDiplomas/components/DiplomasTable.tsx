@@ -16,13 +16,28 @@ import { Pencil } from "lucide-react";
 // Props coming from the parent
 type DiplomasTableProps = {
   useDiplomasHook: ReturnType<typeof useDiplomas>;
+  sortBy: string | undefined;
+  setSortBy: React.Dispatch<React.SetStateAction<string | undefined>>;
+  sortOrder: string | undefined;
+  setSortOrder: React.Dispatch<React.SetStateAction<string | undefined>>;
 };
 
 
-export default function DiplomasTable({useDiplomasHook}:DiplomasTableProps) {
+export default function DiplomasTable({
+  useDiplomasHook,
+  sortBy,
+  setSortBy,
+  sortOrder,
+  setSortOrder,
+}: DiplomasTableProps) {
 
   // Which row menu is open
   const [openId, setOpenId] = useState<string | null>(null);
+
+
+// Controls the sorting dropdown visibility
+const [isSortOpen, setIsSortOpen] = useState(false);
+
 
   // Delete mutation
   const {mutateAsync , isPending , variables } = useDiplomaActionsDelete()
@@ -32,15 +47,65 @@ export default function DiplomasTable({useDiplomasHook}:DiplomasTableProps) {
     <table className="w-full table-fixed text-left">
 
       {/* Table header */}
-      <thead>
-        <tr className="bg-blue-600 text-[10px] font-semibold text-white">
-          <th className="w-[62px] px-3 py-2">Image</th>
-          <th className="w-[108px] px-3 py-2">Title</th>
-          <th className="px-3 py-2">Description</th>
-          <th className="w-[60px] px-3 py-2 text-right">Sort ⇅</th>
-        </tr>
-      </thead>
+<thead>
+  <tr className="bg-blue-600 text-[10px] font-semibold text-white">
+    <th className="w-[62px] px-3 py-2">Image</th>
+    <th className="w-[108px] px-3 py-2">Title</th>
+    <th className="px-3 py-2">Description</th>
+    <th
+      onClick={() => setIsSortOpen(!isSortOpen)}
+      className="relative w-[60px] px-3 py-2 text-right cursor-pointer whitespace-nowrap"
+    >
+      Sort ⇅
 
+      {isSortOpen && (
+        <div className="absolute right-0 top-full z-50 mt-1">
+          <div className="flex w-48 flex-col border border-gray-200 bg-white py-1 text-left text-sm font-normal text-gray-700 shadow-lg">
+            <button
+              className="px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+              onClick={() => {
+                setSortBy("title");
+                setSortOrder("asc");
+              }}
+            >
+              Title Ascending
+            </button>
+
+            <button
+              className="px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+              onClick={() => {
+                setSortBy("title");
+                setSortOrder("desc");
+              }}
+            >
+              Title Descending
+            </button>
+
+            <button
+              className="px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+              onClick={() => {
+                setSortBy("createdAt");
+                setSortOrder("asc");
+              }}
+            >
+              Newest Ascending
+            </button>
+
+            <button
+              className="px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+              onClick={() => {
+                setSortBy("createdAt");
+                setSortOrder("desc");
+              }}
+            >
+              Newest Descending
+            </button>
+          </div>
+        </div>
+      )}
+    </th>
+  </tr>
+</thead>
 
       {/* Table rows */}
       <tbody className="divide-y divide-gray-100">
