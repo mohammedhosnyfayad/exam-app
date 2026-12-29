@@ -8,26 +8,13 @@ import React from 'react'
 import Link from "next/link";
 import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'next/navigation';
-import { useRouter } from "next/navigation";
 import { Suspense } from "react";
-
-// Server action
-import { NewpasswordApi } from '@/app/actions/stepOneEmailVer';
-
-
-// Shape of the form data
-export type NewPasswordData = {
-  token: string;
-  newPassword: string;
-  confirmPassword: string;
-};
+import { useNewPassword } from './_hooks/useNewPassword';
+import type { NewPasswordData } from './types';
 
 
 // The form itself (uses useSearchParams)
 function ForgotPasswordForm() {
-
-  const router = useRouter();
-
   // Get the reset token from the URL
   const dataparams = useSearchParams()
   const token = dataparams.get("token");
@@ -41,20 +28,12 @@ function ForgotPasswordForm() {
     }
   })
 
-
-  // Send the new password, then go to login if it succeeds
-  async function NewPassword(alldata: NewPasswordData) {
-    const NewpasswordResp = await NewpasswordApi(alldata);
-
-    if (NewpasswordResp.status === true) {
-      router.push("/login");
-    }
-  }
+  const { resetPassword } = useNewPassword();
 
 
   return (
     <form
-      onSubmit={handleSubmit(NewPassword)}
+      onSubmit={handleSubmit(resetPassword)}
       className="grid min-h-screen w-full grid-cols-1 bg-white font-mono md:grid-cols-2"
     >
 

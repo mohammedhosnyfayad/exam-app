@@ -7,16 +7,8 @@ import React from 'react'
 // Next.js, form & data fetching
 import Link from "next/link";
 import { useForm } from 'react-hook-form';
-import { PasswordResetApi } from '@/app/actions/stepOneEmailVer';
-import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-
-
-// Shape of the form data
-export type ResetPasswordData = {
-  email: string;
-  redirectUrl: string;
-};
+import { useForgotPassword } from './_hooks/useForgotPassword';
+import type { ResetPasswordData } from './types';
 
 
 export default function Page() {
@@ -29,29 +21,12 @@ export default function Page() {
     }
   })
 
-  const router = useRouter()
-
-
   // Runs on form submit
   function SendResetpassword(alldata: ResetPasswordData) {
-    mutate(alldata)
+    sendResetPassword(alldata)
   }
 
-
-  // Send the reset request
-  const { mutate, data: alldatashow } = useMutation({
-    mutationFn: PasswordResetApi,
-
-    // Success: go to the "link sent" page with the email
-    onSuccess: (usc, variables) => {
-
-      router.push(`/forgot-password/reset-link-sent?email=${encodeURIComponent(variables.email)}`);
-    },
-
-    // Error: just log it
-    onError: ((er) => {
-    })
-  })
+  const { sendResetPassword } = useForgotPassword();
 
 
   return (

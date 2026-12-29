@@ -2,30 +2,19 @@
 "use client";
 
 import LeftContent from '@/app/(auth)/_components/LeftContent';
-import { signIn } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-type LoginData = {
-  username: string;
-  password: string;
-};
+import { useLogin } from './_hooks/useLogin';
+import type { LoginData } from './types';
 
 export default function Login() {
-const go =  useRouter()
+  const LoginSchema = z.object({
+    username: z.string().min(1, "Username is required"),
 
-
-
-const LoginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-
-  password: z.string().min(1, "Password is required"),
-});
-
-type LoginData = z.infer<typeof LoginSchema>;
+    password: z.string().min(1, "Password is required"),
+  });
 
   const { register, handleSubmit , formState: { errors }  } = useForm<LoginData>({
     defaultValues:{
@@ -35,21 +24,11 @@ type LoginData = z.infer<typeof LoginSchema>;
     resolver:zodResolver(LoginSchema)
   });
 
-  const [msgError , setmsgError] = useState("")
-async  function HandleLogin(data: LoginData) {
-  const   islogin = await   signIn(`credentials` , {...data,redirect:false})
-  
-  if(islogin?.ok){
-      go.push('/diplomas')
-  } else {
-    setmsgError("Username or password is incorrect.")
-  }
-  
-  }
+  const { login, error: msgError } = useLogin();
 
   return (
     <form
-      onSubmit={handleSubmit(HandleLogin)}
+      onSubmit={handleSubmit(login)}
       className="grid min-h-screen w-full grid-cols-1 bg-white font-mono md:grid-cols-2"
     >
 

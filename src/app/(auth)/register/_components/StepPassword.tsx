@@ -3,29 +3,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import React from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from "zod";
-import { RegsData } from '@/app/actions/stepOneEmailVer';
 import LeftContent from '@/app/(auth)/_components/LeftContent';
-import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-type State = {
-  username: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-};
+import { useRegisterPassword } from "../_hooks/useRegisterPassword";
+import type { PasswordData, RegisterState } from "../types";
 type Props = {
-  state: State;
+  state: RegisterState;
   email: string;
   gonext: (step: number) => void;
   setBackMessage: React.Dispatch<React.SetStateAction<string>>;
 };
-type PasswordData = {
-  password: string;
-  confirmPassword: string;
-};
 export default function StepPassword({ state, email, gonext, setBackMessage }: Props) {
   // console.log("state" , state);
-  const router = useRouter()
   const registerSchema = z.object({
     password: z
       .string()
@@ -41,44 +29,22 @@ export default function StepPassword({ state, email, gonext, setBackMessage }: P
   });
 
 const {
-  register,
-  handleSubmit,
-  formState: { errors },
-} = useForm<PasswordData>({
-  resolver: zodResolver(registerSchema),
-  defaultValues: {
-    password: "",
-    confirmPassword: "",
-  },
-});
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<PasswordData>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
+  const { submit } = useRegisterPassword(state, email, setBackMessage, gonext);
 
-  async function handelonSubmit(data: PasswordData) {
-    const payload = {
-      ...state,
-      email,
-      password: data.password,
-      confirmPassword: data.confirmPassword,
-    };
-    mutate(payload)
-
-
-
+  function handelonSubmit(data: PasswordData) {
+    submit(data);
   }
-
-
-
-  const { mutate } = useMutation({
-    mutationFn: RegsData,
-    onSuccess: ((scu) => {
-      router.push('/login')
-    }),
-    onError: ((Er) => {
-      setBackMessage(Er.message)
-      gonext(0)
-
-    })
-  })
 
   return (
     <form onSubmit={handleSubmit(handelonSubmit)} className="grid min-h-screen w-full grid-cols-1 bg-white font-mono md:grid-cols-2">
